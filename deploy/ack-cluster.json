@@ -1,0 +1,14 @@
+{
+  "name": "kube-ai-diagnoser",
+  "region_id": "cn-chengdu",
+  "cluster_type": "ManagedKubernetes",
+  "profile": "Serverless",
+  "cluster_spec": "ack.standard",
+  "vpcid": "vpc-2vc180jm0b87c09ksfnp6",
+  "vswitch_ids": ["vsw-2vcavd7pm0igquott9v3u"],
+  "service_cidr": "10.96.0.0/16",
+  "timezone": "Asia/Shanghai",
+  "snat_entry": true,
+  "endpoint_public_access": true,
+  "logging_type": "SLS"
+}

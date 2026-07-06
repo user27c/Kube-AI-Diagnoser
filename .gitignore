@@ -1,0 +1,10 @@
+/bin/
+bin/diagnoser
+*.exe
+*.test
+.env
+deploy/secret.yaml
+.kube/
+.idea/
+.vscode/
+*.log

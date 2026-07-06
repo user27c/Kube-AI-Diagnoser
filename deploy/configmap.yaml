@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kube-ai-diagnoser-config
+  namespace: kube-system
+data:
+  config.yaml: |
+    server:
+      addr: ":8080"
+    watcher:
+      namespaces: []
+      severityFilter:
+        - Warning
+      resyncPeriod: 30s
+    dedup:
+      window: 10s
+      cooldown: 5m
+      maxEntries: 10000
+    harvester:
+      logTailLines: 100
+      logFilterRegex: "(?i)(error|exception|fatal|panic|exit code [1-9])"
+      maxContextBytes: 8192
+      timeout: 15s
+      prometheus:
+        enabled: false
+    ai:
+      provider: deepseek
+      model: deepseek-v4-flash
+      baseUrl: "https://api.deepseek.com"
+      timeout: 30s
+    notify:
+      feishu:
+        enabled: true
+    pipeline:
+      workers: 5
+      eventBufferSize: 100

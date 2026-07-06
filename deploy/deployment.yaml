@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-ai-diagnoser
+  namespace: kube-system
+  labels:
+    app: kube-ai-diagnoser
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-ai-diagnoser
+  template:
+    metadata:
+      labels:
+        app: kube-ai-diagnoser
+    spec:
+      serviceAccountName: kube-ai-diagnoser
+      containers:
+        - name: diagnoser
+          image: crpi-o08cwsvzvszpfel7.cn-chengdu.personal.cr.aliyuncs.com/kube-ai-diagnoser/diagnoser:v1.0.9
+          imagePullPolicy: Always
+          args:
+            - -config=/etc/diagnoser/config.yaml
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: AI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: kube-ai-diagnoser-secrets
+                  key: AI_API_KEY
+            - name: FEISHU_WEBHOOK_URL
+              valueFrom:
+                secretKeyRef:
+                  name: kube-ai-diagnoser-secrets
+                  key: FEISHU_WEBHOOK_URL
+          volumeMounts:
+            - name: config
+              mountPath: /etc/diagnoser
+              readOnly: true
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: config
+          configMap:
+            name: kube-ai-diagnoser-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-ai-diagnoser
+  namespace: kube-system
+  labels:
+    app: kube-ai-diagnoser
+spec:
+  selector:
+    app: kube-ai-diagnoser
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

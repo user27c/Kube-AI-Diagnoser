@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Kube-AI-Diagnoser" version="26.0.0">
+  <diagram id="data-model" name="核心数据模型">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- edges -->
+        <mxCell id="e1" value="1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="alert-event" target="harvested-ctx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="生成" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="harvested-ctx" target="diagnosis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="通知载荷" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="diagnosis" target="feishu-payload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="引用" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#999999;fontFamily=Microsoft YaHei;fontSize=11;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="feishu-payload" target="alert-event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- title -->
+        <mxCell id="title" value="核心数据模型（pkg/models）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="500" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- AlertEvent -->
+        <mxCell id="alert-event" value="AlertEvent" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="260" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" value="Fingerprint : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="40" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae2" value="Namespace : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="68" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae3" value="PodName : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="96" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae4" value="Reason : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="124" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae5" value="Message : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="152" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae6" value="Severity : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="180" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae7" value="FirstSeen : time" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="208" width="240" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="ae8" value="InvolvedKind / EventUID" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="alert-event">
+          <mxGeometry x="10" y="236" width="240" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- HarvestedContext -->
+        <mxCell id="harvested-ctx" value="HarvestedContext" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="300" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="hc1" value="Namespace / PodName" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="40" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc2" value="Phase / Reason / Message" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="68" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc3" value="Containers []ContainerStatus" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="96" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc4" value="Conditions []PodConditionSummary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="124" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc5" value="FilteredLog : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="152" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc6" value="Metrics []MetricSeries" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="180" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc7" value="EventReason / EventMsg" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="208" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="hc8" value="HarvestedAt : time" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="harvested-ctx">
+          <mxGeometry x="10" y="236" width="280" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- DiagnosisResult -->
+        <mxCell id="diagnosis" value="DiagnosisResult" style="swimlane;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="100" width="300" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="dr1" value="Severity : string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="40" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr2" value="Summary : string（中文）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="68" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr3" value="RootCause : string（中文）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="96" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr4" value="Evidence []string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="124" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr5" value="RemediationSteps []string" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="152" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr6" value="Confidence : float64" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="180" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr7" value="Degraded : bool" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="208" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="dr8" value="ProcessingTimeMs : int64" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="diagnosis">
+          <mxGeometry x="10" y="236" width="280" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Feishu payload -->
+        <mxCell id="feishu-payload" value="飞书通知载荷" style="swimlane;startSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="480" width="400" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="fp1" value="Flow Webhook: { msg_type: &quot;text&quot;, msg: &quot;...&quot; }" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;spacingLeft=8;" vertex="1" parent="feishu-payload">
+          <mxGeometry x="10" y="40" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fp2" value="内容：严重级别 / 概述 / 根因 / 证据 / 排查步骤" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=12;spacingLeft=8;" vertex="1" parent="feishu-payload">
+          <mxGeometry x="10" y="72" width="380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fp3" value="交互卡片模式：buildCard()（非 Flow Webhook）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=11;spacingLeft=8;fontColor=#666666;" vertex="1" parent="feishu-payload">
+          <mxGeometry x="10" y="104" width="380" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- flow label -->
+        <mxCell id="flow-label" value="数据流转：K8s 事件/Pod → AlertEvent → HarvestedContext → DiagnosisResult → 飞书" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=2;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="200" y="660" width="800" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

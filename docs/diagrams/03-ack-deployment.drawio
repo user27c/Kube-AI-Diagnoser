@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Kube-AI-Diagnoser" version="26.0.0">
+  <diagram id="ack-deploy" name="ACK 部署拓扑">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- edges -->
+        <mxCell id="e1" value="docker push" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev-machine" target="acr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="imagePull" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="acr" target="deployment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="挂载" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="configmap" target="deployment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="env 注入" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="secret" target="deployment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="绑定" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sa" target="deployment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="ClusterRoleBinding" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=11;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rbac" target="sa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="只读 API" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="deployment" target="k8s-api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="deployment" target="deepseek">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Webhook POST" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="deployment" target="feishu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="kubectl apply" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev-machine" target="ack-cluster">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="Crash Pod 触发" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontFamily=Microsoft YaHei;fontSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="test-pod" target="deployment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- title -->
+        <mxCell id="title" value="ACK 部署拓扑（cn-chengdu）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="600" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- dev machine -->
+        <mxCell id="dev-machine" value="开发机 / CI&#xa;make docker-push&#xa;make deploy" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ACR -->
+        <mxCell id="acr" value="ACR 个人版&#xa;crpi-o08cwsvzvszpfel7&#xa;.../diagnoser:v1.0.4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ACK cluster -->
+        <mxCell id="ack-cluster" value="ACK Serverless 集群（kube-ai-diagnoser）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;container=1;collapsible=0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="360" y="100" width="720" height="680" as="geometry" />
+        </mxCell>
+
+        <!-- kube-system namespace -->
+        <mxCell id="kube-system" value="namespace: kube-system" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333333;dashed=1;verticalAlign=top;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;container=1;collapsible=0;" vertex="1" parent="ack-cluster">
+          <mxGeometry x="30" y="40" width="660" height="500" as="geometry" />
+        </mxCell>
+
+        <mxCell id="deployment" value="Deployment: kube-ai-diagnoser&#xa;replicas: 1 · :8080&#xa;liveness /healthz · readiness /readyz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Microsoft YaHei;fontSize=13;strokeWidth=2;" vertex="1" parent="kube-system">
+          <mxGeometry x="200" y="200" width="280" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="configmap" value="ConfigMap&#xa;kube-ai-diagnoser-config&#xa;watcher / dedup / ai / notify" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="kube-system">
+          <mxGeometry x="30" y="60" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="secret" value="Secret&#xa;kube-ai-diagnoser-secrets&#xa;AI_API_KEY · FEISHU_WEBHOOK_URL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="kube-system">
+          <mxGeometry x="250" y="60" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sa" value="ServiceAccount&#xa;kube-ai-diagnoser" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="kube-system">
+          <mxGeometry x="500" y="60" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rbac" value="ClusterRole + Binding&#xa;只读: events, pods, pods/log" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="kube-system">
+          <mxGeometry x="500" y="150" width="150" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service" value="Service :8080&#xa;/metrics 自监控" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333333;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="kube-system">
+          <mxGeometry x="200" y="340" width="180" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="k8s-api" value="K8s API Server&#xa;Events · Pods · Logs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="kube-system">
+          <mxGeometry x="30" y="380" width="150" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- test workload -->
+        <mxCell id="test-ns" value="测试命名空间（default）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333333;dashed=1;verticalAlign=top;fontFamily=Microsoft YaHei;fontSize=13;container=1;collapsible=0;" vertex="1" parent="ack-cluster">
+          <mxGeometry x="30" y="560" width="660" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="test-pod" value="e2e-crash-test Pod&#xa;busybox exit 1 → 触发诊断" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="test-ns">
+          <mxGeometry x="200" y="35" width="260" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- external -->
+        <mxCell id="external" value="外部依赖" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="200" width="250" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="deepseek" value="DeepSeek API&#xa;api.deepseek.com" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="external">
+          <mxGeometry x="20" y="50" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="feishu" value="飞书 Flow Webhook&#xa;触发自动化 → 发群消息" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Microsoft YaHei;fontSize=12;" vertex="1" parent="external">
+          <mxGeometry x="20" y="140" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- scripts note -->
+        <mxCell id="scripts" value="运维脚本：&#xa;· scripts/push-acr.sh — 构建推送镜像&#xa;· scripts/e2e-test.sh — 一键端到端验证&#xa;· scripts/test-feishu.sh — Webhook 连通性" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#999999;dashed=1;fontFamily=Microsoft YaHei;fontSize=11;align=left;spacingLeft=10;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="380" width="260" height="90" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
